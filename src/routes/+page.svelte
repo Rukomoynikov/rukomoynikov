@@ -1,16 +1,24 @@
 <script lang="ts">
-	import { experience } from '$lib/experience';
+	import CareerTimeline from '$components/CareerTimeline.svelte';
+	import ContactSection from '$components/ContactSection.svelte';
+	import { careerStartYear, experience, formatDates } from '$lib/experience';
 
 	const linkedin = 'https://uk.linkedin.com/in/max-rukomoynikov-2a4b0510';
-	const skills = [
-		['Languages', 'Ruby, TypeScript, JavaScript, Elixir, Rust'],
-		['Web development', 'Ruby on Rails, Phoenix, React, Vue'],
-		['Testing', 'RSpec, Capybara, Playwright, Vitest'],
-		['Infrastructure', 'AWS, Docker, Kubernetes, GitHub Actions, GitLab CI']
+	const facts = [
+		['Based in', 'London, UK'],
+		['Currently', 'Software Developer, 360insights'],
+		['Experience', `${careerStartYear} — present`]
 	];
+	const skills = [
+		['Languages', ['Ruby', 'TypeScript', 'JavaScript', 'Elixir', 'Rust']],
+		['Web development', ['Ruby on Rails', 'Phoenix', 'React', 'Vue']],
+		['Testing', ['RSpec', 'Capybara', 'Playwright', 'Vitest']],
+		['Infrastructure', ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions', 'GitLab CI']]
+	] as const;
 	const projects = [
 		{
 			name: 'GitBiased',
+			platforms: 'Web · iOS',
 			description:
 				'A GitHub dashboard for following pull requests, build health and team activity across repositories.',
 			screenshot: '/projects/gitbiased.png',
@@ -22,6 +30,7 @@
 		},
 		{
 			name: 'Chesspoly',
+			platforms: 'Web · iOS',
 			description:
 				'A chess variant where each player starts with a king and three coins. Earn coins and buy pieces as the game unfolds.',
 			screenshot: '/projects/chesspoly.png',
@@ -33,309 +42,474 @@
 		},
 		{
 			name: 'Worko',
+			platforms: 'Desktop · Mobile web',
 			description:
 				'A hiring workspace where teams publish roles, review applications and move candidates through interview stages. Candidates can apply from their phones.',
 			screenshot: '/projects/worko.png',
 			alt: 'Worko’s hiring pipeline with stage counts, a candidate list and answers to application questions.',
-			links: [{ label: 'Desktop & mobile web', href: 'https://worko.work/' }]
+			links: [{ label: 'Open Worko', href: 'https://worko.work/' }]
 		}
 	];
 </script>
 
-<div class="portfolio-page">
-	<div class="site-width">
-		<section class="intro" aria-labelledby="intro-title">
-			<div class="availability"><span></span>Open to work</div>
-			<h1 id="intro-title">Full-stack<br /><em>engineer.</em></h1>
-			<p class="bio">
-				I'm Max Rukomoynikov, a software engineer based in London. I build web applications with
-				Ruby and TypeScript, and tools that make developers’ lives easier.
-			</p>
-			<div class="actions">
-				<a class="contact" href="mailto:rukomoynikov@gmail.com"
-					>Get in touch <span aria-hidden="true">↗</span></a
-				>
-				<a class="text-link" href="/Max_Rukomoynikov_Full_Stack_Ruby_React_CV.pdf" download
-					>Download CV (PDF)</a
-				>
-				<a class="text-link" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-				<a class="text-link" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+<div class="redesign">
+	<section class="hero grid-backdrop" aria-labelledby="intro-title">
+		<div class="wrap hero-inner">
+			<div class="hero-main">
+				<p class="eyebrow">Ruby · TypeScript · Elixir</p>
+				<h1 id="intro-title">Full-stack<br />engineer<span class="dot">.</span></h1>
+				<p class="lede">
+					I’m Max Rukomoynikov, a software engineer based in London. I build web applications with
+					Ruby and TypeScript, and tools that make developers’ lives easier.
+				</p>
+				<div class="actions">
+					<a class="button button--accent" href="mailto:rukomoynikov@gmail.com"
+						>Get in touch <span aria-hidden="true">↗</span></a
+					>
+					<a class="button" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+					<a class="button" href="/Max_Rukomoynikov_Full_Stack_Ruby_React_CV.pdf" download
+						>Download CV (PDF) <span aria-hidden="true">↓</span></a
+					>
+					<a class="button button--plain" href="#projects"
+						>View projects <span aria-hidden="true">↓</span></a
+					>
+				</div>
 			</div>
-		</section>
-
-		<section class="spread" aria-labelledby="skills">
-			<h2 id="skills" class="section-title">Skills</h2>
-			<dl class="skills">
-				{#each skills as [category, tools]}
+			<dl class="facts">
+				{#each facts as [term, detail]}
 					<div>
-						<dt>{category}</dt>
-						<dd>{tools}</dd>
+						<dt>{term}</dt>
+						<dd>{detail}</dd>
 					</div>
 				{/each}
 			</dl>
-		</section>
+		</div>
+	</section>
 
-		<section class="spread" aria-labelledby="experience">
-			<div class="section-heading">
-				<h2 id="experience" class="section-title">Experience</h2>
-				<a class="text-link" href={linkedin}>View LinkedIn profile ↗</a>
+	<section id="experience" class="section" aria-labelledby="experience-title">
+		<div class="wrap section-inner">
+			<div class="section-head">
+				<div class="heading">
+					<span class="section-index">(01)</span>
+					<h2 id="experience-title" class="section-title">Experience</h2>
+				</div>
+				<a class="underline-link" href={linkedin}
+					>View LinkedIn profile <span aria-hidden="true">↗</span></a
+				>
 			</div>
-			<div class="entries">
-				{#each experience as job}
-					<article>
-						<h3>{job.company}</h3>
-						<span class="context">{job.dates}</span>
-						<p class="job-role">{job.role}</p>
-						<ul class="job-work">
-							{#each job.highlights as highlight}
-								<li>{highlight}</li>
-							{/each}
-						</ul>
-						{#if job.tools}
-							<p class="job-tools"><strong>Tools &amp; techniques</strong> {job.tools}</p>
-						{/if}
+
+			<CareerTimeline />
+
+			<div class="jobs">
+				{#each experience as job, i}
+					<article class:current={i === 0}>
+						<p class="dates">{formatDates(job)}</p>
+						<div class="job-title">
+							<h3>{job.company}</h3>
+							<p>{job.role}</p>
+						</div>
+						<div class="job-details">
+							<ul>
+								{#each job.highlights as highlight}
+									<li>{highlight}</li>
+								{/each}
+							</ul>
+							{#if job.tools}
+								<p class="stack"><span>Stack</span>{job.tools.join(' · ')}</p>
+							{/if}
+						</div>
 					</article>
 				{/each}
 			</div>
-		</section>
+		</div>
+	</section>
 
-		<section class="project-section" aria-labelledby="projects">
-			<div class="project-heading">
-				<h2 id="projects" class="section-title">Personal projects</h2>
-				<a class="text-link" href="https://github.com/Rukomoynikov">GitHub profile ↗</a>
+	<section id="projects" class="section" aria-labelledby="projects-title">
+		<div class="wrap section-inner">
+			<div class="section-head">
+				<div class="heading">
+					<span class="section-index">(02)</span>
+					<h2 id="projects-title" class="section-title">Personal projects</h2>
+				</div>
+				<a class="underline-link" href="https://github.com/Rukomoynikov"
+					>GitHub profile <span aria-hidden="true">↗</span></a
+				>
 			</div>
-			<div class="project-grid">
+			<div class="projects">
 				{#each projects as project}
 					<article>
 						<a
-							class="project-image"
+							class="screenshot"
 							href={project.screenshot}
 							aria-label={'View full-size ' + project.name + ' screenshot'}
 						>
 							<img src={project.screenshot} alt={project.alt} loading="lazy" />
 						</a>
-						<h3>{project.name}</h3>
-						<p>{project.description}</p>
-						<div class="project-links">
-							{#each project.links as link}
-								<a class="text-link" href={link.href} aria-label={project.name + ' — ' + link.label}
-									>{link.label} <span aria-hidden="true">↗</span></a
-								>
-							{/each}
+						<div class="project-body">
+							<div class="project-title">
+								<h3>{project.name}</h3>
+								<span>{project.platforms}</span>
+							</div>
+							<p>{project.description}</p>
+							<div class="project-links">
+								{#each project.links as link}
+									<a href={link.href} aria-label={project.name + ' — ' + link.label}
+										>{link.label} <span aria-hidden="true">↗</span></a
+									>
+								{/each}
+							</div>
 						</div>
 					</article>
 				{/each}
 			</div>
-		</section>
-	</div>
+		</div>
+	</section>
+
+	<section id="skills" class="section" aria-labelledby="skills-title">
+		<div class="wrap skills-inner">
+			<div class="heading">
+				<span class="section-index">(03)</span>
+				<h2 id="skills-title" class="section-title">Skills</h2>
+			</div>
+			<div class="skills">
+				{#each skills as [category, tools]}
+					<div>
+						<h3>{category}</h3>
+						<ul>
+							{#each tools as tool}
+								<li>{tool}</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<ContactSection label="(04) Contact" link={{ label: 'Blog', href: '/blog/' }} />
 </div>
 
 <style>
-	.intro {
-		padding: clamp(52px, 7vw, 94px) 0;
+	/* Hero */
+	.hero {
+		border-bottom: 1px solid var(--rule);
 	}
-	.availability {
+	.hero-inner {
 		display: flex;
-		align-items: center;
-		gap: 9px;
-		font: 600 0.75rem var(--mono);
-		color: #37624a;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 56px 64px;
+		padding-top: clamp(64px, 9vw, 128px);
+		padding-bottom: clamp(56px, 7vw, 104px);
 	}
-	.availability span {
-		width: 8px;
-		height: 8px;
-		background: #44855b;
-		border-radius: 50%;
+	.hero-main {
+		flex: 999 1 620px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
 	}
 	h1 {
-		font:
-			normal clamp(4.5rem, 8vw, 7.3rem)/0.94 Georgia,
-			serif;
-		letter-spacing: -0.075em;
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: clamp(56px, 10.5vw, 152px);
+		line-height: 0.9;
+		letter-spacing: -0.045em;
 	}
-	.intro h1 {
-		margin: 26px 0 22px;
-	}
-	h1 em {
+	.dot {
 		color: var(--accent);
-		font-weight: 400;
 	}
-	.bio {
-		max-width: 480px;
-		font-size: 1.15rem;
+	.lede {
+		max-width: 560px;
+		font-size: 20px;
 		line-height: 1.55;
-		color: var(--muted);
+		color: var(--ink-soft);
+		text-wrap: pretty;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 24px;
 		align-items: center;
-		margin-top: 28px;
+		gap: 12px;
 	}
-	.contact {
-		background: var(--ink);
-		color: #fff;
-		padding: 12px 17px;
-		border-radius: 4px;
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 52px;
+		padding: 0 22px;
+		border: 1px solid var(--rule-strong);
+		border-radius: 2px;
+		background: var(--surface);
+		font-weight: 500;
+		font-size: 16px;
 		text-decoration: none;
-		font-weight: 600;
 	}
-	.contact span {
-		margin-left: 12px;
-	}
-	.contact:hover {
+	.button--accent {
+		border-color: var(--accent);
 		background: var(--accent);
-	}
-	.spread {
-		display: grid;
-		grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr);
-		gap: 36px;
-		padding: clamp(36px, 5vw, 60px) 0;
-		border-top: 1px solid var(--rule);
-	}
-	.section-heading .text-link {
-		display: inline-block;
-		margin-top: 16px;
-	}
-	.skills {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 24px 32px;
-		margin: 0;
-	}
-	dt,
-	.context {
-		font: 0.75rem/1.5 var(--mono);
-		color: var(--accent);
-	}
-	dt {
-		margin-bottom: 6px;
-	}
-	dd {
-		margin: 0;
-		line-height: 1.55;
-	}
-	.entries article {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 6px 18px;
-	}
-	.entries article + article {
-		border-top: 1px solid var(--rule);
-		padding-top: 22px;
-		margin-top: 22px;
-	}
-	h3 {
-		font-size: 1.33rem;
 		font-weight: 600;
-		letter-spacing: -0.035em;
 	}
-	.project-section {
-		border-top: 1px solid var(--rule);
-		padding-block: clamp(36px, 5vw, 60px);
+	.button--plain {
+		gap: 8px;
+		padding: 0 12px;
+		border-color: transparent;
+		background: none;
+		color: var(--ink-soft);
 	}
-	.project-heading,
-	.project-links {
-		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 12px 20px;
-	}
-	.project-heading {
-		justify-content: space-between;
-		margin-bottom: 28px;
-	}
-	.project-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-		gap: 32px 24px;
-	}
-	.project-grid article {
+	.facts {
+		flex: 1 1 360px;
+		max-width: 420px;
 		display: flex;
 		flex-direction: column;
+		border-top: 1px solid var(--rule-strong);
 	}
-	.project-image {
+	.facts div {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 24px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.facts dt {
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.facts dd {
+		font-size: 15px;
+		text-align: right;
+	}
+
+	/* Shared section scaffolding */
+	.section {
+		border-bottom: 1px solid var(--rule);
+	}
+	.section-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+		padding-block: clamp(64px, 8vw, 112px);
+	}
+	.section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px 32px;
+	}
+	.heading {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	/* Experience */
+	.jobs {
+		display: flex;
+		flex-direction: column;
+		border-top: 1px solid var(--rule);
+	}
+	.jobs article {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 40px;
+		padding: 32px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.dates {
+		flex: 0 1 180px;
+		padding-top: 6px;
+		font-family: var(--mono);
+		font-size: 13px;
+		letter-spacing: 0.02em;
+		color: var(--muted);
+	}
+	.current .dates {
+		font-weight: 500;
+		color: var(--ink);
+	}
+	.job-title {
+		flex: 1 1 260px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.job-title h3 {
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: 24px;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+	.job-title p {
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+	.job-details {
+		flex: 999 1 460px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.job-details ul {
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		color: var(--ink-soft);
+		text-wrap: pretty;
+	}
+	.job-details li {
+		display: flex;
+		gap: 14px;
+	}
+	.job-details li::before {
+		content: '';
+		flex: none;
+		width: 10px;
+		height: 2px;
+		margin-top: 12px;
+		background: var(--accent);
+	}
+	.stack {
+		font-family: var(--mono);
+		font-size: 12px;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+	.stack span {
+		margin-right: 12px;
+		color: var(--ink);
+	}
+
+	/* Projects */
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+		gap: 24px;
+	}
+	.projects article {
+		display: flex;
+		flex-direction: column;
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		overflow: hidden;
+	}
+	.screenshot {
 		display: grid;
 		place-items: center;
-		margin-bottom: 16px;
-		padding: 12px;
-		aspect-ratio: 1.48;
-		background: #edece5;
-		border: 1px solid var(--rule);
+		aspect-ratio: 4 / 3;
+		padding: 20px;
+		background: var(--surface-muted);
+		border-bottom: 1px solid var(--rule);
 	}
-	.project-image:hover {
-		border-color: var(--accent);
-	}
-	.project-image img {
+	.screenshot img {
 		width: 100%;
 		height: 100%;
 		min-height: 0;
 		object-fit: contain;
 	}
-	.project-grid p {
-		margin: 6px 0 14px;
-		line-height: 1.55;
+	.project-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 28px;
+	}
+	.project-title {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px 16px;
+	}
+	.project-title h3 {
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: 30px;
+		line-height: 1.15;
+		letter-spacing: -0.025em;
+	}
+	.project-title span {
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 		color: var(--muted);
+	}
+	.project-body p {
+		color: var(--ink-soft);
+		text-wrap: pretty;
 	}
 	.project-links {
 		margin-top: auto;
+		padding-top: 12px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 24px;
 	}
-	.context {
-		align-self: center;
-		text-align: right;
+	.project-links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		font-weight: 500;
+		font-size: 15px;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
 	}
-	.entries p {
-		grid-column: 1 / -1;
+
+	/* Skills */
+	.skills-inner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 40px 64px;
+		padding-block: clamp(64px, 8vw, 112px);
+	}
+	.skills-inner .heading {
+		flex: 1 1 280px;
+	}
+	.skills {
+		flex: 999 1 640px;
+		min-width: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+		gap: 32px;
+	}
+	.skills > div {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding-top: 18px;
+		border-top: 1px solid var(--rule-strong);
+	}
+	.skills h3 {
+		font-family: var(--mono);
+		font-weight: 400;
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--muted);
-		line-height: 1.55;
-		max-width: 64ch;
 	}
-	.entries .job-role {
-		color: var(--ink);
-		font-weight: 600;
-	}
-	.job-work {
-		grid-column: 1 / -1;
-		margin: 8px 0 4px;
-		padding-left: 1.15rem;
-		line-height: 1.55;
-		max-width: 66ch;
-	}
-	.job-work li + li {
-		margin-top: 6px;
-	}
-	.job-work li::marker {
-		color: var(--accent);
-	}
-	.job-tools {
-		font-size: 0.92rem;
-	}
-	.job-tools strong {
-		color: var(--ink);
-		margin-right: 0.4em;
-	}
-	@media (max-width: 760px) {
-		.spread {
-			grid-template-columns: 1fr;
-			gap: 24px;
-		}
-	}
-	@media (max-width: 480px) {
-		.skills {
-			grid-template-columns: 1fr;
-			gap: 18px;
-		}
-		.entries article {
-			grid-template-columns: 1fr;
-		}
-		.context {
-			text-align: left;
-		}
-		.section-heading .text-link {
-			margin-top: 10px;
-		}
+	.skills ul {
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		font-family: var(--display);
+		font-weight: 500;
+		font-size: 24px;
+		line-height: 1.35;
+		letter-spacing: -0.02em;
 	}
 </style>

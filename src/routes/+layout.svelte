@@ -1,8 +1,12 @@
 <script lang="ts">
-	import '@fontsource/ibm-plex-sans';
+	import '@fontsource/inter/400.css';
+	import '@fontsource/inter/500.css';
+	import '@fontsource/inter/600.css';
+	import '@fontsource/inter-tight/500.css';
+	import '@fontsource/inter-tight/600.css';
+	import '@fontsource/jetbrains-mono/400.css';
+	import '@fontsource/jetbrains-mono/500.css';
 	import '$assets/stylesheet/global.css';
-
-	import '@fontsource/ibm-plex-sans/latin-600.css';
 	import { page } from '$app/state';
 	import DefaultSocialIcon from '$assets/images/facebook_share/facebook_cover_1200x630.jpg';
 
@@ -13,6 +17,7 @@
 	);
 	const image = $derived(`https://rukomoynikov.com${page.data.image ?? DefaultSocialIcon}`);
 	const blog = $derived(/^\/(blog|posts|today-i-learned)(\/|$)/.test(page.route.id ?? ''));
+	const year = new Date().getFullYear();
 </script>
 
 <svelte:head>
@@ -38,9 +43,9 @@
 </svelte:head>
 
 <header class="masthead">
-	<div class="site-width masthead-inner">
+	<div class="wrap masthead-inner">
 		<a href="/" class="identity"
-			><span class="monogram" aria-hidden="true">mr<span>.</span></span>Max Rukomoynikov</a
+			><span class="monogram" aria-hidden="true">mr.</span><span>Max Rukomoynikov</span></a
 		>
 		<nav aria-label="Main navigation">
 			<a href="/" aria-current={page.route.id === '/' ? 'page' : undefined}>Portfolio</a>
@@ -48,86 +53,101 @@
 				href="/blog/"
 				aria-current={blog ? (page.route.id === '/blog' ? 'page' : 'location') : undefined}>Blog</a
 			>
+			<span class="status"><span aria-hidden="true"></span>Open to work</span>
 		</nav>
 	</div>
 </header>
 <main>{@render children()}</main>
+<footer class="site-footer">
+	<div class="wrap footer-inner">
+		<span>© {year} Max Rukomoynikov</span>
+		<span>London, UK</span>
+	</div>
+</footer>
 
 <style>
 	.masthead {
-		background: var(--paper);
-		color: var(--ink);
 		border-bottom: 1px solid var(--rule);
 	}
-	.masthead-inner,
-	.identity,
-	nav {
-		display: flex;
-		align-items: center;
-	}
 	.masthead-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		min-height: 76px;
-		gap: 16px;
-	}
-	.masthead a {
-		color: inherit;
-		text-decoration: none;
+		gap: 12px 32px;
+		padding-block: 18px;
 	}
 	.identity {
+		display: flex;
+		align-items: center;
 		gap: 12px;
+		min-height: 44px;
+		text-decoration: none;
 		font-weight: 600;
-		letter-spacing: -0.035em;
-		font-size: 1.16rem;
+		font-size: 15px;
+		letter-spacing: -0.01em;
 	}
 	.monogram {
-		display: inline-block;
-		background: var(--ink);
-		color: white;
-		padding: 4px 7px 7px;
-		font:
-			bold 21px/1.05 Georgia,
-			serif;
-		letter-spacing: -2px;
-	}
-	.monogram span {
-		color: #f5a073;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		background: var(--accent);
+		color: var(--ink);
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: 17px;
+		letter-spacing: -0.03em;
+		border-radius: 2px;
 	}
 	nav {
-		gap: 28px;
-		align-self: stretch;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 28px;
+		font-size: 15px;
 	}
 	nav a {
-		display: grid;
+		display: inline-flex;
 		align-items: center;
-		font-size: 0.94rem;
-		position: relative;
+		min-height: 44px;
+		color: var(--muted);
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
 	}
-	nav a[aria-current]::after {
-		content: '';
-		position: absolute;
-		bottom: 17px;
-		width: 100%;
-		height: 2px;
-		background: var(--accent);
+	nav a[aria-current] {
+		color: var(--ink);
+		border-bottom-color: var(--accent);
 	}
-	nav a:hover,
-	.identity:hover {
-		color: var(--accent);
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 12px;
+		border: 1px solid #b6dcc4;
+		border-radius: 999px;
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #1e7a45;
 	}
-	@media (max-width: 460px) {
-		.masthead-inner {
-			min-height: 65px;
-		}
-		nav {
-			gap: 16px;
-		}
-		.identity {
-			font-size: 1rem;
-			gap: 8px;
-		}
-		nav a[aria-current]::after {
-			bottom: 12px;
-		}
+	.status span {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #23a055;
+		box-shadow: 0 0 0 3px #d7eedf;
+	}
+	.footer-inner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 24px;
+		padding-block: 24px;
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.04em;
+		color: var(--muted);
 	}
 </style>

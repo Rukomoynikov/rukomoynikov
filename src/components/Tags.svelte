@@ -19,7 +19,7 @@
     display: inline-block;
     padding: 4px 8px;
     border-radius: 4px;
-    background: #f1f1f1;
+    background: #e7e8eb;
     font-size: 14px;
     color: #666;
   }

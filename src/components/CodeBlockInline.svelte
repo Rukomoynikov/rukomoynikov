@@ -7,7 +7,7 @@
 
 <style>
 	.code {
-		background-color: #f5f5f5;
+		background-color: #e7e8eb;
 		padding: 0.2rem;
 		border-radius: 0.5rem;
 	}
