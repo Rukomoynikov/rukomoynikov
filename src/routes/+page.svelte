@@ -55,6 +55,9 @@
 				<a class="contact" href="mailto:rukomoynikov@gmail.com"
 					>Get in touch <span aria-hidden="true">↗</span></a
 				>
+				<a class="text-link" href="/Max_Rukomoynikov_Full_Stack_Ruby_React_CV.pdf" download
+					>Download CV (PDF)</a
+				>
 				<a class="text-link" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
 				<a class="text-link" href="#projects">View projects <span aria-hidden="true">↓</span></a>
 			</div>
