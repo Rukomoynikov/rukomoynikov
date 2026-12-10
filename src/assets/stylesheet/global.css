@@ -71,3 +71,45 @@ body {
 769px — 1024px: Small screens, laptops
 1025px — 1200px: Desktops, large screens
 1201px and more —  Extra large screens, TV */
+
+:root {
+	--paper: #faf8f2;
+	--ink: #232923;
+	--muted: #535d55;
+	--rule: #d8d9ce;
+	--accent: #9d3b1f;
+	--mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.site-width {
+	width: min(1120px, calc(100% - clamp(32px, 10vw, 128px)));
+	margin-inline: auto;
+}
+
+.portfolio-page {
+	background: var(--paper);
+	color: var(--ink);
+	min-height: calc(100vh - 76px);
+	padding-bottom: clamp(50px, 8vw, 105px);
+}
+
+.portfolio-page h1,
+.portfolio-page h2,
+.portfolio-page h3,
+.portfolio-page p { margin: 0; }
+
+.section-title {
+	font: normal clamp(2.25rem, 5vw, 3.5rem)/1.06 Georgia, serif;
+	letter-spacing: -.055em;
+}
+
+.text-link {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: .22em;
+}
+
+a:focus-visible {
+	outline: 3px solid #287c77;
+	outline-offset: 4px;
+}
