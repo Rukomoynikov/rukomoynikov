@@ -22,6 +22,7 @@
 		<p>Open to work — get in touch about a role.</p>
 		<a class="email" href="mailto:{email}">{email}</a>
 		<div class="links">
+			<a class="whatsapp" href="https://wa.me/447507792326">Drop me a message in WhatsApp</a>
 			{#each profiles as [name, href]}
 				<a {href}>{name} <span aria-hidden="true">↗</span></a>
 			{/each}
@@ -76,7 +77,7 @@
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 32px;
+		gap: 8px 32px;
 		margin-top: 24px;
 		font-size: 16px;
 		font-weight: 600;
@@ -87,5 +88,14 @@
 		gap: 6px;
 		min-height: 44px;
 		text-decoration: none;
+	}
+	.whatsapp {
+		padding-inline: 16px;
+		border: 1px solid currentColor;
+		border-radius: 6px;
+	}
+	.whatsapp:hover {
+		background: var(--ink);
+		color: var(--accent);
 	}
 </style>
